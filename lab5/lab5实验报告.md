@@ -568,3 +568,30 @@
 ### 3
 
 可以在程序结束时使 RESET 保持为 1，使 PC 在每个有效时钟沿重新加载初始地址，但这种方式属于持续复位，并非真正停机。也可以在程序末尾使用 `jal x0, 0` 指令，使 CPU 始终跳转到当前地址，不再执行后续指令。若需要真正停止运行，可以增加 HALT 控制信号，在检测到停机条件后禁止 PC 更新以及寄存器堆和数据存储器写入，从而停止程序执行。
+
+<div style="page-break-after: always;"></div>
+
+## 实验五线下验收表（2026）
+
+| 序号 | 指令（PC=0） | 控制信号赋值（未列出的控制信号值为 0）          | 指令解析                     | 输出信号值           |
+| :--: | :----------: | :---------------------------------------------- | :--------------------------- | :------------------- |
+|  1   |   008000ef   | ExtOp=4，RegWr=1，ALUASrc=1，ALUBSrc=1，BandJ=1 | Imm=0x00000008               | NPCASrc=0，NPCBSrc=1 |
+|  2   |   ffdff06f   | ExtOp=4，RegWr=1，ALUASrc=1，ALUBSrc=1，BandJ=1 | Imm=0xFFFFFFFC               | NPCASrc=0，NPCBSrc=1 |
+|  3   |   00100013   | RegWr=1，ALUBSrc=2                              | 汇编语句：`addi x0, x0, 0x1` | BusW=0x00000001      |
+|  4   |   deadc2b7   | ExtOp=1，RegWr=1，ALUBSrc=2，ALUctr=15          | Imm=0xDEADC000               | BusW=0xDEADC000      |
+|  5   |   eef28293   | RegWr=1，ALUBSrc=2                              | Imm=0xFFFFFEEF               | BusW=0xDEADBEEF      |
+|  6   |   00c10337   | ExtOp=1，RegWr=1，ALUBSrc=2，ALUctr=15          | 汇编语句：`lui x6, 0x00C10`  | BusW=0x00C10000      |
+|  7   |   fee30313   | RegWr=1，ALUBSrc=2                              | Imm=0xFFFFFFEE               | BusW=0x00C0FFEE      |
+|  8   |   0062be33   | RegWr=1，ALUctr=3                               | 汇编语句：`sltu x28, x5, x6` | BusW=0x00000000      |
+|  9   |   0062aeb3   | RegWr=1，ALUctr=2                               | Rs1=5，rs2=6                 | BusW=0x00000001      |
+|  10  |   01000513   | RegWr=1，ALUBSrc=2                              | Imm=0x00000010               | BusW=0x00000010      |
+|  11  |   00552023   | ExtOp=2，MemWr=1，ALUBSrc=2                     | Imm=0x00000000               | Din=0xDEADBEEF       |
+|  12  |   00652223   | ExtOp=2，MemWr=1，ALUBSrc=2                     | 汇编语句：`sw x6, 0x4(x10)`  | Din=0x00C0FFEE       |
+|  13  |   00452f03   | RegWr=1，ALUBSrc=2，MemtoReg=1                  | 汇编语句：`lw x30, 0x4(x10)` | BusW=0x00C0FFEE      |
+|  14  |   00550f83   | RegWr=1，ALUBSrc=2，MemOp=5，MemtoReg=1         | 汇编语句：`lb x31, 0x5(x10)` | BusW=0xFFFFFFFF      |
+|  15  |   00654583   | RegWr=1，ALUBSrc=2，MemOp=1，MemtoReg=1         | Rd=11                        | BusW=0x000000C0      |
+|  16  |   01f2f633   | RegWr=1，ALUctr=7                               | Rd=12                        | BusW=0xDEADBEEF      |
+|  17  |   4102d693   | RegWr=1，ALUBSrc=2，ALUctr=13                   | Imm=0x00000410               | BusW=0xFFFFDEAD      |
+|  18  |   01031713   | RegWr=1，ALUBSrc=2，ALUctr=1                    | Imm=0x00000010               | BusW=0xFFEE0000      |
+|  19  |   fdde00e3   | ExtOp=3，ALUctr=2，BandJ=4                      | Imm=0xFFFFFFC0               | NPCASrc=0，NPCBSrc=0 |
+|  20  |   00000073   |                                                 | 汇编语句：`ecall`            |                      |
