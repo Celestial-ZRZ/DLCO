@@ -37,7 +37,7 @@ DLCO/
 
 ## 致谢
 
-本实验参考了https://github.com/RiceCakeInJar/DLCO和https://github.com/IAmDannyCN/NJU_DLCO，以及同班大佬hyf共享在南大信计强基box中的实现，有相当一部分电路的实现是直接CV过来的
+本实验参考了<https://github.com/RiceCakeInJar/DLCO>和<https://github.com/IAmDannyCN/NJU_DLCO>，以及同班大佬hyf共享在南大信计强基box中的实现，有相当一部分电路的实现是直接CV过来的
 
 同时感谢飞速发展的AI，给了笔者偷懒的可能（~~直接把.circ和实验文档丢给AI就可以去刷视频了~~），但是还是建议至少要把电路结构搞懂（毕竟需要线下验收），复杂的连线个人认为也确实没有人工的必要。
 
